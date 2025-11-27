@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para minha Gabriela ♡</title>
+  <style>
+    body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; background: #f5f0e9; font-family: 'Georgia', serif; color: #801515; }
+    .page { position: fixed; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 20px; opacity: 0; transition: opacity 1.5s ease-in-out; }
+    .active { opacity: 1; z-index: 10; }
+    h1 { font-size: 3.8em; color: #d46a6a; margin: 10px; }
+    p { font-size: 1.7em; max-width: 90%; line-height: 1.6; margin: 20px 0; }
+    button { padding: 15px 50px; font-size: 1.6em; background: #ff9999; color: #fff; border: none; border-radius: 50px; cursor: pointer; margin-top: 30px; box-shadow: 0 10px 20px rgba(0,0,0,0.3); transition: transform 0.3s; }
+    button:hover { transform: scale(1.1); background: #ff8080; }
+    button:active { transform: scale(0.98); }
+    .flork { width: 110px; margin: 10px; animation: float 4s infinite ease-in-out; }
+    .cat { width: 100px; margin: 8px; animation: float 5s infinite ease-in-out; }
+    .gabi { max-width: 340px; border-radius: 50%; box-shadow: 0 15px 40px rgba(0,0,0,0.4); margin: 20px; }
+    .bouquet { width: 180px; animation: sway 4s infinite ease-in-out; }
+    @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-25px); } }
+    @keyframes sway { 0% { transform: rotate(-8deg); } 100% { transform: rotate(8deg); } }
+    canvas { position: fixed; top: 0; left: 0; pointer-events: none; z-index: 999; }
+    .heart-big { font-size: 16em; color: #ff3366; margin-bottom: 50px; animation: pulse 1s ease-out forwards; }
+    @keyframes pulse { 0% { transform: scale(0); opacity: 1; } 50% { transform: scale(1.2); } 100% { transform: scale(0); opacity: 0; } }
+    .emoji-rain { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 20; }
+    .emoji { position: absolute; font-size: 3em; animation: fall 4s linear infinite; }
+    @keyframes fall { from { top: -10vh; } to { top: 110vh; } }
+  </style>
+</head>
+<body>
+
+  <!-- Áudio de fundo (Apocalypse - sem conflito) -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundjay.com/misc/sounds/bell-ringing-05.wav" type="audio/wav"> <!-- Placeholder; baixa a música e substitui por apocalypse.mp3 -->
+    <!-- Pra música real: baixa "Apocalypse Cigarettes After Sex mp3" e salva como apocalypse.mp3 na pasta, troca src="apocalypse.mp3" -->
+  </audio>
+
+  <!-- YouTube fallback (escondido pra não interferir) -->
+  <iframe src="https://www.youtube.com/embed/0l6Zu0Y4IHE?autoplay=1&loop=1&playlist=0l6Zu0Y4IHE&controls=0&mute=1" allow="autoplay" style="position: fixed; right: -100%; bottom: 0; width: 300px; height: 169px; z-index: -1;"></iframe>
+
+  <canvas id="fireworks"></canvas>
+
+  <!-- Página 1: Florks + Oi meu amor -->
+  <div id="p1" class="page active">
+    <img src="https://i.pinimg.com/originals/4e/0d/4a/4e0d4a7b0a5f5f5e5f5e5f5e5f5e5f5e.jpg" class="flork" alt="Flork amor"> <!-- Flork 1 novo -->
+    <img src="https://i.pinimg.com/originals/5f/5e/5e/5f5e5e5f5e5f5e5f5e5f5e5f5e5f5e5f.jpg" class="flork" alt="Flork coração"> <!-- Flork 2 novo -->
+    <img src="https://i.pinimg.com/originals/6e/6f/6f/6e6f6f6e6f6f6f6f6f6f6f6f6f6f6f6f.jpg" class="flork" alt="Flork beijo"> <!-- Flork 3 novo -->
+    <img src="https://i.pinimg.com/originals/7f/7g/7g/7f7g7g7f7g7g7g7g7g7g7g7g7g7g7g7g.jpg" class="flork" alt="Flork fofo"> <!-- Flork 4 novo -->
+    <h1>Oi meu amor</h1>
+    <button onclick="goToPage(2)">Oiii ❤️</button>
+  </div>
+
+  <!-- Página 2: Fogos + Texto romântico -->
+  <div id="p2" class="page">
+    <h1>Desde o dia que te conheci…</h1>
+    <p>meu mundo ficou mil vezes mais colorido, mais leve, mais feliz. Você trouxe paz pro meu coração agitado, risada pros meus dias comuns, e um motivo gigante pra acordar sorrindo toda manhã. Sua voz é a minha calmaria favorita, seu jeitinho é o que me faz querer ser melhor todo dia. Te amo mais que palavras podem dizer, Gabriela. Você é meu tudo.</p>
+    <button onclick="goToPage(3)">Continuar ❤️</button>
+  </div>
+
+  <!-- Página 3: Texto + Gatinhos -->
+  <div id="p3" class="page">
+    <h1>Saiba que eu te amo muito…</h1>
+    <p>e que você faz minha vida ser simplesmente a mais perfeita possível. Você me entende como ninguém mais entende, me apoia nos momentos duros, me faz rir até a barriga doer e me abraça com palavras mesmo estando tão longe. Cada mensagem sua é um presente, cada ligação é um sonho. Esses 30 dias foram os mais incríveis e transformadores da minha vida inteira. Obrigado por ser exatamente você, por me escolher, por tornar tudo melhor. Meu amor por você só cresce.</p>
+    <div>
+      <img src="https://placekitten.com/200/150" class="cat" alt="Gatinho fofo 1">
+      <img src="https://placekitten.com/200/150?image=2" class="cat" alt="Gatinho fofo 2">
+      <img src="https://placekitten.com/200/150?image=3" class="cat" alt="Gatinho fofo 3">
+      <img src="https://placekitten.com/200/150?image=4" class="cat" alt="Gatinho fofo 4">
+    </div>
+    <button onclick="goToPage(4)">Continuar ❤️</button>
+  </div>
+
+  <!-- Página 4: Foto da Gabi + Buquê -->
+  <div id="p4" class="page">
+    <img src="https://i.postimg.cc/0K9YbK8Y/gabi.jpg" class="gabi" alt="Minha Gabriela linda">
+    <img src="https://i.imgur.com/flowers-bouquet.png" class="bouquet" alt="Buquê de flores pra você"> <!-- Buquê novo se precisar -->
+    <p style="font-size: 2.2em; margin-top: 30px;">Você é tudo pra mim, minha garota.<br>Que venha mais meses, anos, décadas… pra sempre do seu lado ♡ Eu não imagino o resto da vida sem você agora.</p>
+    <button onclick="goToPage(5)">Continuar ❤️</button>
+  </div>
+
+  <!-- Página 5: Coração explodindo + Final -->
+  <div id="p5" class="page">
+    <div class="heart-big" id="heartExplode">💖</div>
+    <div id="finalMessage" style="display: none;">
+      <h1 style="font-size: 4em; color: #d46a6a;">EU TE AMO GABRIELA</h1>
+      <h2 style="font-size: 3em;">FELIZ 1 MÊS DE NAMORO</h2>
+      <p style="font-size: 3em;">❤️ 💋 💕 💖 🦋 ✨ 💗</p>
+    </div>
+    <div id="emojiRain" class="emoji-rain"></div>
+  </div>
+
+  <script>
+    let currentPage = 1;
+    function goToPage(next) {
+      document.getElementById('p' + currentPage).classList.remove('active');
+      document.getElementById('p' + next).classList.add('active');
+      currentPage = next;
+      if (next === 2) {
+        setTimeout(fireworks, 500); // Fogos após transição
+      }
+      if (next === 5) {
+        setTimeout(explodeHeart, 500);
+      }
+      // Toca música se não estiver tocando
+      document.getElementById('bgMusic').play().catch(() => {}); // Ignora erro no mobile
+    }
+
+    // Fogos de artifício
+    function fireworks() {
+      const canvas = document.getElementById('fireworks');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#ff3366', '#ff9999', '#ff66cc', '#ff3399'];
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => createFirework(canvas, ctx, colors), i * 200);
+      }
+      setTimeout(() => ctx.clearRect(0, 0, canvas.width, canvas.height), 3000);
+    }
+    function createFirework(canvas, ctx, colors) {
+      const x = Math.random() * canvas.width;
+      const y = canvas.height / 3;
+      const color = colors[Math.floor(Math.random() * colors.length)];
+      for (let j = 0; j < 70; j++) {
+        const angle = Math.random() * Math.PI * 2;
+        const vel = Math.random() * 7 + 3;
+        const particle = {
+          x: x, y: y,
+          vx: Math.cos(angle) * vel,
+          vy: Math.sin(angle) * vel - 3,
+          color: color,
+          life: 100
+        };
+        (function animateParticle(p) {
+          if (p.life > 0) {
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, 5, 5);
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.2;
+            p.life--;
+            requestAnimationFrame(() => animateParticle(p));
+          }
+        })(particle);
+      }
+    }
+
+    // Coração explodindo
+    function explodeHeart() {
+      const heart = document.getElementById('heartExplode');
+      heart.style.display = 'block';
+      setTimeout(() => {
+        heart.style.display = 'none';
+        document.getElementById('finalMessage').style.display = 'block';
+        rainEmojis();
+      }, 1200);
+    }
+
+    // Chuva de emojis
+    function rainEmojis() {
+      const emojis = ['❤️', '💕', '💖', '💋', '🦋', '✨'];
+      const container = document.getElementById('emojiRain');
+      setInterval(() => {
+        const emoji = document.createElement('div');
+        emoji.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+        emoji.className = 'emoji';
+        emoji.style.left = Math.random() * 100 + 'vw';
+        emoji.style.animationDelay = Math.random() * 2 + 's';
+        container.appendChild(emoji);
+        setTimeout(() => emoji.remove(), 4000);
+      }, 150);
+    }
+
+    // Inicia música ao carregar
+    window.onload = () => {
+      document.getElementById('bgMusic').play().catch(() => console.log('Música no mobile precisa de clique'));
+    };
+  </script>
+</body>
+</html>
